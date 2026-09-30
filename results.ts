@@ -154,7 +154,7 @@ async function processItems(items: Results["items"]) {
     return;
   }
 
-  const file = "kolmafia/src/data/items.txt";
+  const file = "kolmafia/src/main/resources/data/items.txt";
   items.sort((a, b) => Number(a.split("\t")[0]) - Number(b.split("\t")[0]));
 
   const itemFile = await readFile(file, "utf-8");
@@ -200,7 +200,7 @@ async function processSkills(skills: Results["skills"]) {
     return;
   }
 
-  const path = "kolmafia/src/data/classskills.txt";
+  const path = "kolmafia/src/main/resources/data/classskills.txt";
   skills.sort();
 
   const file = await readFile(path, "utf-8");
@@ -258,7 +258,7 @@ async function processEquipment(equipment: Results["equipment"]) {
     return;
   }
 
-  const path = "kolmafia/src/data/equipment.txt";
+  const path = "kolmafia/src/main/resources/data/equipment.txt";
 
   const grouped = equipment.reduce(
     (acc, { section, line }) => ({
@@ -311,7 +311,7 @@ async function processSimpleAlphabetical(
     return;
   }
 
-  const path = `kolmafia/src/data/${filename}`;
+  const path = `kolmafia/src/main/resources/data/${filename}`;
 
   const file = await readFile(path, "utf-8");
   const lines = file.trim().split("\n");
@@ -379,7 +379,7 @@ async function processMonsters(monsters: Results["monsters"]) {
     return;
   }
 
-  const path = `kolmafia/src/data/monsters.txt`;
+  const path = `kolmafia/src/main/resources/data/monsters.txt`;
 
   const file = await readFile(path, "utf-8");
   await writeFile(
@@ -395,7 +395,7 @@ async function processShop(shop: Results["shop"]) {
     return;
   }
 
-  const path = `kolmafia/src/data/coinmasters.txt`;
+  const path = `kolmafia/src/main/resources/data/coinmasters.txt`;
 
   const file = await readFile(path, "utf-8");
   const lines = file.trim().split("\n");
@@ -469,7 +469,7 @@ async function processModifiers(modifiers: Results["modifiers"]) {
     return;
   }
 
-  const path = "kolmafia/src/data/modifiers.txt";
+  const path = "kolmafia/src/main/resources/data/modifiers.txt";
 
   const grouped = modifiers
     // All non-comment lines make it through, if they're commented they must include a colon
